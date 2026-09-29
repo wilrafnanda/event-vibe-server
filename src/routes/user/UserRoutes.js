@@ -1,6 +1,6 @@
 import express from "express";
-import { getUsers, getUserById } from "../controllers/UserController.js";
-import { admin, protect } from '../middleware/authMiddleware.js';
+import { getUsers, getUserById } from "../../controllers/user/UserController.js";
+import { admin, protect } from "../../middleware/authMiddleware.js";
 
 const router = express.Router();
 

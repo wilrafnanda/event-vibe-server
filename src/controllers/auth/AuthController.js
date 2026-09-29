@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import User from "../models/userModel.js";
+import User from "../../models/userModel.js";
 import jwt from "jsonwebtoken";
 
 // Helper to create the JWT

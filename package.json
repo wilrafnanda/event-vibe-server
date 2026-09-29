@@ -15,6 +15,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -22,6 +23,8 @@
     "jsonwebtoken": "^9.0.3",
     "mailtrap": "^4.10.0",
     "mongoose": "^9.9.5",
+    "multer": "^2.4.0",
+    "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^9.1.1",
     "pg": "^8.23.0",
     "swagger-jsdoc": "^6.3.0",

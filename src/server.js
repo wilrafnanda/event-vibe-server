@@ -5,8 +5,10 @@ import cookieParser from 'cookie-parser';
 import swaggerUi from 'swagger-ui-express';
 import connectDB from './config/db.js';
 import { swaggerSpec } from './config/swagger.js';
-import AuthRoutes from './routes/AuthRoutes.js';
-import UserRoutes from './routes/UserRoutes.js';
+import AuthRoutes from './routes/auth/AuthRoutes.js';
+import UserRoutes from './routes/user/UserRoutes.js';
+import EventHostRoutes from './routes/eventHost/EventHostRoutes.js';
+import EventRoutes from './routes/event/EventRoutes.js';
 
 dotenv.config();
 
@@ -25,6 +27,8 @@ app.use(cookieParser());
 // Routes
 app.use('/api/auth', AuthRoutes);
 app.use('/api/users', UserRoutes);
+app.use('/api/host/auth', EventHostRoutes);
+app.use('/api/events', EventRoutes);
 
 // API Documentation — available at http://localhost:5000/api-docs
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {

@@ -281,7 +281,8 @@ by the browser. Protected routes validate this cookie server-side.
 const options = {
   definition,
   apis: [
-    'src/routes/*.js', // Picks up all @openapi JSDoc blocks in route files
+    'src/routes/**/*.js', // Picks up all @openapi JSDoc blocks in dedicated route subfolders
+    'src/routes/*.js',
   ],
 };
 

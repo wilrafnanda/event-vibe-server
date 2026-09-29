@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import User from "../models/userModel.js";
+import User from "../../models/userModel.js";
 
 /**
  * Escapes special regex characters to prevent ReDoS (Regular Expression Denial of Service)
@@ -93,4 +93,3 @@ export const getUserById = async (req, res) => {
     res.status(500).json({ message: 'Internal server error' });
   }
 };
-
