@@ -5,9 +5,9 @@ const eventSchema = new mongoose.Schema({
   eventName: { type: String, required: true, maxlength: 100 },
   description: String,
   category: {
-    type: String,
-    required: true
-  },
+     type: String,
+     required: true
+    },
   price: String,
   image: { type: String,
     required: false

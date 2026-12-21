@@ -116,7 +116,7 @@ const handleImageUpload = (req, res, next) => {
  *           example: 1
  *         limit:
  *           type: integer
- *           example: 10
+ *           example: 20
  *         totalPages:
  *           type: integer
  *           example: 5
@@ -139,42 +139,48 @@ const handleImageUpload = (req, res, next) => {
 /**
  * @openapi
  * /events/public:
- *   get:
+ *   x-query:
  *     tags:
  *       - Events
- *     summary: Get the most recent public events
+ *     summary: Search public events
  *     description: >
- *       Returns a paginated list of upcoming events sorted by most recently
- *       created. No authentication required. Supports optional filtering by
- *       category and keyword search across name, description, and location.
+ *       Uses the HTTP QUERY method to return a paginated list of upcoming
+ *       events sorted by most recently created. No authentication required.
+ *       Parameters are supplied in the URL query string. The x-query operation
+ *       is an OpenAPI extension because OpenAPI 3.0 does not define QUERY.
  *     parameters:
  *       - in: query
  *         name: page
  *         schema:
  *           type: integer
  *           default: 1
- *         description: Page number (1-indexed)
+ *           minimum: 1
+ *         description: Page number (1-indexed, positive integer)
  *       - in: query
  *         name: limit
  *         schema:
  *           type: integer
- *           default: 10
+ *           default: 20
+ *           minimum: 1
+ *           maximum: 50
  *         description: Number of events per page (max 50)
  *       - in: query
  *         name: category
  *         schema:
  *           type: string
  *           example: Music
- *         description: Filter events by category
+ *         description: Filter by an exact category name, ignoring case
  *       - in: query
  *         name: search
  *         schema:
  *           type: string
  *           example: summer fest
- *         description: Search by event name, description, or location
+ *         description: >
+ *           Case-insensitive partial match against event name or category.
+ *           Event names beginning with the search text are included.
  *     responses:
  *       200:
- *         description: Paginated list of the most recent upcoming events
+ *         description: Paginated list of matching upcoming public events
  *         content:
  *           application/json:
  *             schema:
@@ -192,6 +198,23 @@ const handleImageUpload = (req, res, next) => {
  *                   type: array
  *                   items:
  *                     $ref: '#/components/schemas/Event'
+ *       400:
+ *         description: Page or limit is not a positive integer
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       405:
+ *         description: Method other than QUERY is not allowed
+ *         headers:
+ *           Allow:
+ *             schema:
+ *               type: string
+ *             example: QUERY
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         description: Internal server error
  *         content:
@@ -199,7 +222,17 @@ const handleImageUpload = (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.get("/public", getPublicEvents);
+router.all("/public", (req, res, next) => {
+  if (req.method !== "QUERY") {
+    res.set("Allow", "QUERY");
+    return res.status(405).json({
+      success: false,
+      message: "Method not allowed",
+    });
+  }
+
+  return getPublicEvents(req, res, next);
+});
 
 // ─────────────────────────────────────────────
 // PROTECTED ROUTES (host auth required)
