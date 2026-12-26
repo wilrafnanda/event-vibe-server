@@ -139,15 +139,14 @@ const handleImageUpload = (req, res, next) => {
 /**
  * @openapi
  * /events/public:
- *   x-query:
+ *   get:
  *     tags:
  *       - Events
  *     summary: Search public events
  *     description: >
- *       Uses the HTTP QUERY method to return a paginated list of upcoming
+ *       Returns a paginated list of upcoming
  *       events sorted by most recently created. No authentication required.
- *       Parameters are supplied in the URL query string. The x-query operation
- *       is an OpenAPI extension because OpenAPI 3.0 does not define QUERY.
+ *       Use the query parameters below to filter the results.
  *     parameters:
  *       - in: query
  *         name: page
@@ -204,17 +203,6 @@ const handleImageUpload = (req, res, next) => {
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
- *       405:
- *         description: Method other than QUERY is not allowed
- *         headers:
- *           Allow:
- *             schema:
- *               type: string
- *             example: QUERY
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         description: Internal server error
  *         content:
@@ -222,17 +210,7 @@ const handleImageUpload = (req, res, next) => {
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.all("/public", (req, res, next) => {
-  if (req.method !== "QUERY") {
-    res.set("Allow", "QUERY");
-    return res.status(405).json({
-      success: false,
-      message: "Method not allowed",
-    });
-  }
-
-  return getPublicEvents(req, res, next);
-});
+router.get("/public", getPublicEvents);
 
 // ─────────────────────────────────────────────
 // PROTECTED ROUTES (host auth required)

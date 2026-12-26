@@ -1,7 +1,7 @@
 // Import the Event model so this controller can search the events collection.
 import Event from "../../models/eventModel.js";
 
-// @route   QUERY /api/events/public
+// @route   GET /api/events/public
 // @desc    Get the most recent public (upcoming) events
 // @access  Public
 // Express passes the incoming request in req and uses res to send the response.
@@ -105,6 +105,7 @@ export const getPublicEvents = async (req, res) => {
     // Log unexpected failures for server-side troubleshooting.
     console.error("Get public events error:", error);
     // Return an error response instead of leaving the request unanswered.
+
     res.status(500).json({
       success: false,
       message: error.message || "Internal server error",
