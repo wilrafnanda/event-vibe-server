@@ -1,6 +1,7 @@
 import express from "express";
 import { getUsers, getUserById } from "../../controllers/user/UserController.js";
 import { admin, protect } from "../../middleware/authMiddleware.js";
+import { updateEmailPassswword } from "../../controllers/user/updateUser.js";
 
 const router = express.Router();
 
@@ -359,5 +360,7 @@ router.get("/Allusers", protect, admin, getUsers);
  *                   example: Internal server error
  */
 router.get("/:id", protect, getUserById);
+
+router.put("/update",protect, updateEmailPassswword)
 
 export default router;

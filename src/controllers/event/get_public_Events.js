@@ -1,5 +1,6 @@
 // Import the Event model so this controller can search the events collection.
 import Event from "../../models/eventModel.js";
+import mongoose from "mongoose";
 
 // @route   GET /api/events/public
 // @desc    Get the most recent public (upcoming) events
@@ -107,6 +108,42 @@ export const getPublicEvents = async (req, res) => {
     // Return an error response instead of leaving the request unanswered.
 
     res.status(500).json({
+      success: false,
+      message: error.message || "Internal server error",
+    });
+  }
+};
+
+export const getEventById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid event ID",
+      });
+    }
+
+    const event = await Event.findById(id)
+      .populate("host", "name email organizationName")
+      .lean();
+
+    if (!event) {
+      return res.status(404).json({
+        success: false,
+        message: "Event not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Event fetched successfully",
+      data: event,
+    });
+  } catch (error) {
+    console.error("Get event by ID error:", error);
+    return res.status(500).json({
       success: false,
       message: error.message || "Internal server error",
     });

@@ -1,6 +1,9 @@
 import express from "express";
 import { createEvent, hostEvents } from "../../controllers/event/EventController.js";
-import { getPublicEvents } from "../../controllers/event/get_public_Events.js";
+import {
+  getEventById,
+  getPublicEvents,
+} from "../../controllers/event/get_public_Events.js";
 import { protectHost } from "../../middleware/authMiddleware.js";
 import upload from "../../middleware/multer.js";
 
@@ -211,6 +214,58 @@ const handleImageUpload = (req, res, next) => {
  *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.get("/public", getPublicEvents);
+
+/**
+ * @openapi
+ * /events/{id}:
+ *   get:
+ *     tags:
+ *       - Events
+ *     summary: Get an event by ID
+ *     description: Returns a single event and its host details.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ID of the event
+ *     responses:
+ *       200:
+ *         description: Event fetched successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: "Event fetched successfully"
+ *                 data:
+ *                   $ref: '#/components/schemas/Event'
+ *       400:
+ *         description: Invalid event ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: Event not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       500:
+ *         description: Internal server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
+router.get("/:id", getEventById);
 
 // ─────────────────────────────────────────────
 // PROTECTED ROUTES (host auth required)
